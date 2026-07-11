@@ -126,6 +126,37 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Currently Building Section */}
+      <section className="py-12 bg-black" aria-label="Currently Building">
+        <div className="px-8 md:px-16 lg:px-20">
+          <div className="max-w-6xl mx-auto">
+            <SectionReveal>
+              <div className="liquid-glass-strong rounded-[2rem] p-8 md:p-12 border border-white/10 flex flex-col md:flex-row gap-8 items-center justify-between">
+                <div className="max-w-2xl">
+                  <div className="flex items-center gap-2 mb-4">
+                    <span className="text-xl">🚀</span>
+                    <span className="text-xs font-body text-white/50 uppercase tracking-widest">Currently Building</span>
+                  </div>
+                  <h2 className="font-heading italic text-3xl md:text-4xl text-white mb-4">
+                    AMnova Technologies Private Limited
+                  </h2>
+                  <p className="text-white/70 font-body font-light leading-relaxed text-base md:text-lg">
+                    AI-powered commerce solutions, contributing to Shopify-focused merchant platforms, pricing intelligence, automation workflows, and scalable full-stack applications.
+                  </p>
+                </div>
+                <Link
+                  to="/projects"
+                  className="liquid-glass rounded-full px-6 py-3 flex items-center gap-2 text-sm font-medium font-body text-white/80 hover:text-white transition-colors shrink-0"
+                >
+                  View Projects
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </SectionReveal>
+          </div>
+        </div>
+      </section>
+
       {/* Skills Section */}
       <section className="py-24 bg-black" aria-label="Skills">
         <div className="px-8 md:px-16 lg:px-20">
