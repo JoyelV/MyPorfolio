@@ -87,66 +87,87 @@ export default function ProjectDetail() {
               <p className="mt-6 text-white/70 font-body font-light leading-relaxed text-lg">
                 {project.description}
               </p>
+
+              {/* Key Highlights Card */}
+              <div className="mt-8 liquid-glass-strong rounded-2xl p-6 border border-white/10">
+                <h3 className="text-xs font-body text-white/50 uppercase tracking-widest mb-3">Key Highlights</h3>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-body text-white/80 list-disc list-inside">
+                  {project.highlights.map((highlight, index) => (
+                    <li key={index} className="leading-snug">{highlight}</li>
+                  ))}
+                </ul>
+              </div>
             </SectionReveal>
 
             {/* Case Study */}
             <SectionReveal delay={0.15}>
               <div className="mt-12 space-y-10">
-                {/* 1. Problem Statement */}
-                <div>
-                  <h3 className="font-heading italic text-2xl tracking-[-0.5px] mb-3 text-white">
-                    1. Problem Statement
-                  </h3>
-                  <p className="text-white/70 font-body font-light leading-relaxed">
-                    {project.problemStatement}
-                  </p>
-                </div>
-
-                {/* 2. Business Requirements */}
-                <div>
-                  <h3 className="font-heading italic text-2xl tracking-[-0.5px] mb-3 text-white">
-                    2. Business Requirements
-                  </h3>
-                  <ul className="list-disc list-inside space-y-1.5 text-white/70 font-body font-light leading-relaxed pl-2">
-                    {project.businessRequirements.map((req, i) => (
-                      <li key={i}>{req}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* 3. Architecture Overview */}
-                <div>
-                  <h3 className="font-heading italic text-2xl tracking-[-0.5px] mb-3 text-white">
-                    3. Architecture Overview
-                  </h3>
-                  <p className="text-white/70 font-body font-light leading-relaxed">
-                    {project.architectureOverview}
-                  </p>
-                  
-                  {/* Architectural System Block Diagram Placeholder */}
-                  <div className="mt-4 liquid-glass rounded-xl p-4 text-center border border-white/10">
-                    <p className="text-xs font-body text-white/50 uppercase tracking-widest mb-3">System Architecture Diagram</p>
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm font-body text-white/80">
-                      <div className="liquid-glass-strong rounded-lg px-4 py-2 border border-white/20">Client Browser (React SPA)</div>
-                      <div className="text-white/50">──► REST / WebSockets ──►</div>
-                      <div className="liquid-glass-strong rounded-lg px-4 py-2 border border-white/20">Application Server (Node.js/Express)</div>
-                      <div className="text-white/50">──► Mongoose/Driver ──►</div>
-                      <div className="liquid-glass-strong rounded-lg px-4 py-2 border border-white/20">Database Cluster</div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 4. Database Design */}
-                <div>
-                  <h3 className="font-heading italic text-2xl tracking-[-0.5px] mb-3 text-white">
-                    4. Database Design
-                  </h3>
-                  <p className="text-white/70 font-body font-light leading-relaxed">
-                    {project.databaseDesign}
-                  </p>
-                  
-                  {/* Database Model Diagram Placeholder */}
-                  <div className="mt-4 liquid-glass rounded-xl p-4 font-mono text-[11px] text-white/60 leading-relaxed border border-white/10 overflow-x-auto whitespace-pre">
+                {project.caseStudy.map((section, index) => (
+                  <div key={index}>
+                    <h3 className="font-heading italic text-2xl tracking-[-0.5px] mb-3 text-white">
+                      {section.title}
+                    </h3>
+                    {section.type === "text" && (
+                      <p className="text-white/70 font-body font-light leading-relaxed">
+                        {section.content}
+                      </p>
+                    )}
+                    {section.type === "list" && (
+                      <div>
+                        <p className="text-white/70 font-body font-light leading-relaxed mb-2">
+                          {section.content}
+                        </p>
+                        <ul className="list-disc list-inside space-y-1.5 text-white/70 font-body font-light leading-relaxed pl-2">
+                          {section.items?.map((item, i) => (
+                            <li key={i}>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    {section.type === "api" && (
+                      <div>
+                        <p className="text-white/70 font-body font-light leading-relaxed mb-3">
+                          {section.content}
+                        </p>
+                        <ul className="space-y-2 text-white/70 font-body font-light leading-relaxed">
+                          {section.items?.map((api, i) => {
+                            const [method, ...rest] = api.split(" ");
+                            const path = rest.join(" ");
+                            return (
+                              <li key={i} className="flex items-start gap-3">
+                                <span className="font-mono text-xs bg-white/10 text-white px-2 py-0.5 rounded uppercase shrink-0">
+                                  {method}
+                                </span>
+                                <span className="font-mono text-sm">{path}</span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    )}
+                    {section.type === "diagram" && (
+                      <div>
+                        <p className="text-white/70 font-body font-light leading-relaxed mb-3">
+                          {section.content}
+                        </p>
+                        <div className="mt-4 liquid-glass rounded-xl p-4 text-center border border-white/10">
+                          <p className="text-xs font-body text-white/50 uppercase tracking-widest mb-3">System Architecture Diagram</p>
+                          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm font-body text-white/80">
+                            <div className="liquid-glass-strong rounded-lg px-4 py-2 border border-white/20">Client Browser (React SPA)</div>
+                            <div className="text-white/50">──► REST / WebSockets ──►</div>
+                            <div className="liquid-glass-strong rounded-lg px-4 py-2 border border-white/20">Application Server (Node.js/Express)</div>
+                            <div className="text-white/50">──► Mongoose/Driver ──►</div>
+                            <div className="liquid-glass-strong rounded-lg px-4 py-2 border border-white/20">Database Cluster</div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    {section.type === "db-diagram" && (
+                      <div>
+                        <p className="text-white/70 font-body font-light leading-relaxed mb-3">
+                          {section.content}
+                        </p>
+                        <div className="mt-4 liquid-glass rounded-xl p-4 font-mono text-[11px] text-white/60 leading-relaxed border border-white/10 overflow-x-auto whitespace-pre">
 {`+-----------------------+         +-----------------------+
 |        User           |         |        Project        |
 +-----------------------+         +-----------------------+
@@ -154,151 +175,11 @@ export default function ProjectDetail() {
 | email: String         |         | clientName: String    |
 | role: String (RBAC)   |         | progressLogs: Array   |
 +-----------------------+         +-----------------------+`}
+                        </div>
+                      </div>
+                    )}
                   </div>
-                </div>
-
-                {/* 5. API Design */}
-                <div>
-                  <h3 className="font-heading italic text-2xl tracking-[-0.5px] mb-3 text-white">
-                    5. API Design
-                  </h3>
-                  <ul className="space-y-2 text-white/70 font-body font-light leading-relaxed">
-                    {project.apiDesign.map((api, i) => {
-                      const [method, ...rest] = api.split(" ");
-                      const path = rest.join(" ");
-                      return (
-                        <li key={i} className="flex items-start gap-3">
-                          <span className="font-mono text-xs bg-white/10 text-white px-2 py-0.5 rounded uppercase shrink-0">
-                            {method}
-                          </span>
-                          <span className="font-mono text-sm">{path}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-
-                {/* 6. Authentication Flow */}
-                <div>
-                  <h3 className="font-heading italic text-2xl tracking-[-0.5px] mb-3 text-white">
-                    6. Authentication Flow
-                  </h3>
-                  <p className="text-white/70 font-body font-light leading-relaxed">
-                    {project.authenticationFlow}
-                  </p>
-                </div>
-
-                {/* 7. Challenges Faced */}
-                <div>
-                  <h3 className="font-heading italic text-2xl tracking-[-0.5px] mb-3 text-white">
-                    7. Challenges Faced
-                  </h3>
-                  <p className="text-white/70 font-body font-light leading-relaxed">
-                    {project.challengesFaced}
-                  </p>
-                </div>
-
-                {/* 8. Engineering Decisions */}
-                <div>
-                  <h3 className="font-heading italic text-2xl tracking-[-0.5px] mb-3 text-white">
-                    8. Engineering Decisions
-                  </h3>
-                  <ul className="list-disc list-inside space-y-1.5 text-white/70 font-body font-light leading-relaxed pl-2">
-                    {project.engineeringDecisions.map((dec, i) => (
-                      <li key={i}>{dec}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* 9. Performance Optimizations */}
-                <div>
-                  <h3 className="font-heading italic text-2xl tracking-[-0.5px] mb-3 text-white">
-                    9. Performance Optimizations
-                  </h3>
-                  <ul className="list-disc list-inside space-y-1.5 text-white/70 font-body font-light leading-relaxed pl-2">
-                    {project.performanceOptimizations.map((opt, i) => (
-                      <li key={i}>{opt}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* 10. Security Considerations */}
-                <div>
-                  <h3 className="font-heading italic text-2xl tracking-[-0.5px] mb-3 text-white">
-                    10. Security Considerations
-                  </h3>
-                  <ul className="list-disc list-inside space-y-1.5 text-white/70 font-body font-light leading-relaxed pl-2">
-                    {project.securityConsiderations.map((sec, i) => (
-                      <li key={i}>{sec}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* 11. Deployment Architecture */}
-                <div>
-                  <h3 className="font-heading italic text-2xl tracking-[-0.5px] mb-3 text-white">
-                    11. Deployment Architecture
-                  </h3>
-                  <p className="text-white/70 font-body font-light leading-relaxed">
-                    {project.deploymentArchitecture}
-                  </p>
-                </div>
-
-                {/* 12. Future Improvements */}
-                <div>
-                  <h3 className="font-heading italic text-2xl tracking-[-0.5px] mb-3 text-white">
-                    12. Future Improvements
-                  </h3>
-                  <ul className="list-disc list-inside space-y-1.5 text-white/70 font-body font-light leading-relaxed pl-2">
-                    {project.futureImprovements.map((imp, i) => (
-                      <li key={i}>{imp}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* 13. Screenshots */}
-                <div>
-                  <h3 className="font-heading italic text-2xl tracking-[-0.5px] mb-3 text-white">
-                    13. Screenshots & Visual Assets
-                  </h3>
-                  <div className="liquid-glass rounded-xl overflow-hidden mt-4">
-                    <img
-                      src={project.image}
-                      alt={`${project.title} Interface Screenshot`}
-                      className="w-full object-cover aspect-video hover:scale-[1.01] transition-transform duration-500"
-                    />
-                    <div className="bg-white/5 px-4 py-2.5 text-xs text-white/60 font-body">
-                      Fig 1.1: Production dashboard interfaces and live deployment instance for {project.title}.
-                    </div>
-                  </div>
-                </div>
-
-                {/* 14. Tech Stack Overview */}
-                <div>
-                  <h3 className="font-heading italic text-2xl tracking-[-0.5px] mb-3 text-white">
-                    14. Core Technologies Highlighted
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {project.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="liquid-glass rounded-full px-3.5 py-1.5 text-xs text-white font-body"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* 15. Lessons Learned */}
-                <div>
-                  <h3 className="font-heading italic text-2xl tracking-[-0.5px] mb-3 text-white">
-                    15. Lessons Learned
-                  </h3>
-                  <p className="text-white/70 font-body font-light leading-relaxed">
-                    {project.lessonsLearned}
-                  </p>
-                </div>
+                ))}
               </div>
             </SectionReveal>
           </div>

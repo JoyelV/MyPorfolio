@@ -1,3 +1,10 @@
+export interface CaseStudySection {
+  title: string;
+  content: string;
+  type: "text" | "list" | "api" | "diagram" | "db-diagram";
+  items?: string[];
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -9,21 +16,8 @@ export interface Project {
   githubUrl: string;
   image: string;
   featured: boolean;
-  
-  // Refactored Case Study Sections
-  problemStatement: string;
-  businessRequirements: string[];
-  architectureOverview: string;
-  databaseDesign: string;
-  apiDesign: string[];
-  authenticationFlow: string;
-  challengesFaced: string;
-  engineeringDecisions: string[];
-  performanceOptimizations: string[];
-  securityConsiderations: string[];
-  deploymentArchitecture: string;
-  futureImprovements: string[];
-  lessonsLearned: string;
+  highlights: string[];
+  caseStudy: CaseStudySection[];
 }
 
 export const projects: Project[] = [
@@ -40,40 +34,38 @@ export const projects: Project[] = [
     image:
       "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FbonMarineAsia.c2977f90.png&w=3840&q=75",
     featured: true,
-    problemStatement: "Bon Marine Asia relied on manual spreadsheets and scattered emails to handle complex ship chandling operations, leading to delays, inventory mismatch, and lost tracking of maritime logistics.",
-    businessRequirements: [
-      "Real-time order request and supply chain tracking.",
-      "Inventory database with categorization and stock levels.",
-      "Client communication channel with status updates.",
-      "Custom reporting dashboards for logistics management."
+    highlights: [
+      "Real-time supply chain tracking",
+      "Inventory categorization & stock levels",
+      "Client communication logs",
+      "Custom analytics dashboard"
     ],
-    architectureOverview: "Client-side dashboard application built with React and styled using TailwindCSS. Communicates with a Node.js/Express backend that manages data flows and integrates with a MongoDB cloud instance.",
-    databaseDesign: "Schema structure with indexing on order status and logistics dispatch dates. Collections include `Orders`, `InventoryItems`, `Clients`, and `ActivityLogs`.",
-    apiDesign: [
-      "GET /api/inventory - Retrieve catalog list with search query",
-      "POST /api/orders - Submit ship chandling request details",
-      "PATCH /api/orders/:id/status - Logistics dispatcher updates status"
-    ],
-    authenticationFlow: "Session authentication with JWT token headers stored securely in client state to preserve session across dashboard actions.",
-    challengesFaced: "Synchronizing high-volume catalog search queries on slow vessel satellite internet connections.",
-    engineeringDecisions: [
-      "Utilized debounce functions on the frontend search bar to minimize API request storms.",
-      "Implemeted client-side filtering and local state caching for frequently accessed supply categories."
-    ],
-    performanceOptimizations: [
-      "Lazy loading of image assets inside inventory grid pages.",
-      "Optimized MongoDB aggregation pipelines to aggregate ship order status instantly."
-    ],
-    securityConsiderations: [
-      "Rigid input validation schemas to prevent malicious payloads from reaching database.",
-      "Strict CORS setup restricting API access to the approved client dashboards."
-    ],
-    deploymentArchitecture: "Vercel serverless platform hosting the React client, Node/Express backend hosted on Render, and MongoDB Atlas database cloud tier.",
-    futureImprovements: [
-      "Offline database support (PWA) to allow logging logistics on vessels without connection.",
-      "Automated PDF quotation generator engine."
-    ],
-    lessonsLearned: "Designing for slow connection links is critical when building tools for the maritime logistics sector."
+    caseStudy: [
+      {
+        title: "Problem Statement",
+        content: "Bon Marine Asia relied on manual spreadsheets to handle complex ship chandling operations, leading to delays, inventory mismatch, and lost tracking of maritime logistics.",
+        type: "text"
+      },
+      {
+        title: "Business Requirements",
+        content: "To build a cohesive ship logistics system, we defined the following core targets:",
+        type: "list",
+        items: [
+          "Real-time order request and supply chain tracking.",
+          "Inventory database with categorization and stock levels.",
+          "Client communication channel with status updates."
+        ]
+      },
+      {
+        title: "Logistics Search Optimization",
+        content: "Synchronizing high-volume catalog search queries on slow vessel satellite internet connections was a key hurdle.",
+        type: "list",
+        items: [
+          "Utilized debounce functions on the frontend search bar to minimize API request storms.",
+          "Implemented client-side filtering and local state caching for frequently accessed supply categories."
+        ]
+      }
+    ]
   },
   {
     slug: "tutorg",
@@ -96,40 +88,46 @@ export const projects: Project[] = [
     image:
       "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Felearning.d1301a04.png&w=3840&q=75",
     featured: true,
-    problemStatement: "Online learning demands high engagement, smooth media streaming, and real-time support. Traditional LMS platforms are often clunky, slow, and lack interactive communication channels.",
-    businessRequirements: [
-      "Multi-role user authentication (Student, Instructor, Admin).",
-      "Scalable video course upload and optimized streaming playback.",
-      "Stripe payment integration for course monetization.",
-      "Real-time video/audio calling (WebRTC) and live student chat."
+    highlights: [
+      "3 user roles (Admin, Instructor, Student)",
+      "JWT authentication + OTP verification",
+      "Stripe payment integration",
+      "Real-time chat using Socket.io",
+      "Video calling and conferencing capabilities",
+      "Cloudinary media uploads",
+      "MERN Stack architecture"
     ],
-    architectureOverview: "A MERN stack architecture implementing the Controller-Service-Repository pattern on the backend to enforce strict separation of concerns. Real-time updates utilize Socket.io.",
-    databaseDesign: "Flexible MongoDB collections for Users (with roles), Courses (containing modules/lessons), Transactions (Stripe records), and Chats. Indexed by course category and user ID.",
-    apiDesign: [
-      "POST /api/auth/register - Sign up with role verification",
-      "GET /api/courses/:id - Fetch full syllabus and progress state",
-      "POST /api/payments/checkout - Initialize Stripe checkout session"
-    ],
-    authenticationFlow: "JWT access and refresh token authentication combined with OTP (One-Time Password) email checks for critical administrative actions.",
-    challengesFaced: "Managing large multimedia video uploads and preventing server timeouts during concurrent student lesson updates.",
-    engineeringDecisions: [
-      "Offloaded video file ingestion to Cloudinary chunked upload APIs.",
-      "Structured codebase using clean Repository Pattern principles to keep business logic isolated."
-    ],
-    performanceOptimizations: [
-      "Video streaming delivery powered by Cloudinary CDN caches.",
-      "Paginated loading for real-time chat history databases to minimize initial payload."
-    ],
-    securityConsiderations: [
-      "Role-Based Access Control (RBAC) middleware validating student access rights before content delivery.",
-      "Encrypted storage of sensitive transactional records."
-    ],
-    deploymentArchitecture: "Client is deployed on Vercel, Node/Express server runs on Render Web Services, media stored in Cloudinary, with MongoDB Atlas database cluster.",
-    futureImprovements: [
-      "Implement adaptive bitrate streaming (HLS/DASH).",
-      "Interactive quiz systems with automated certificate generation."
-    ],
-    lessonsLearned: "Separation of database access using repositories results in highly testable code and smooth database schema migrations."
+    caseStudy: [
+      {
+        title: "Course Architecture & Controller-Service-Repository Pattern",
+        content: "To support high maintainability, the backend is architected using the Controller-Service-Repository pattern. Express controllers handle request parsing, services contain business logic, and repositories access MongoDB collections directly.",
+        type: "diagram"
+      },
+      {
+        title: "Role-Based Access Control (RBAC)",
+        content: "The application enforces strict access controls. Access tokens are parsed on middleware checks to confirm user permissions before performing administrative operations:",
+        type: "list",
+        items: [
+          "Admin: Overall dashboard monitoring and system configurations.",
+          "Instructor: Create courses, view student logs, and upload modules.",
+          "Student: Enroll in courses, join video rooms, and edit profiles."
+        ]
+      },
+      {
+        title: "Real-Time Video Calling & WebRTC",
+        content: "Real-time interactive features are built with Socket.io for notifications and text logs, alongside WebRTC pathways to establish peer-to-peer video streaming connections.",
+        type: "text"
+      },
+      {
+        title: "Stripe Payment System API Design",
+        content: "Securing course monetization requires validation checks during Stripe webhook triggers:",
+        type: "api",
+        items: [
+          "POST /api/payments/checkout - Initialize Stripe checkout session",
+          "POST /api/payments/webhook - Stripe payment completion signature verification"
+        ]
+      }
+    ]
   },
   {
     slug: "moment",
@@ -152,40 +150,44 @@ export const projects: Project[] = [
     image:
       "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fecommerce.73c239bb.png&w=3840&q=75",
     featured: true,
-    problemStatement: "E-Commerce websites require highly responsive catalogues and fluid cart-to-checkout flows. Laggy interfaces and unsafe checkout points lead directly to cart abandonment.",
-    businessRequirements: [
-      "Responsive watch product catalog with search, filter, and pagination.",
-      "Persistent cart, wishlists, coupon codes, and checkout mechanisms.",
-      "Multi-gateway payment support (Stripe, Razorpay).",
-      "Admin panel for product stock tracking, sales reporting, and order status updates."
+    highlights: [
+      "Razorpay & Stripe payment gateways",
+      "Dynamic coupons & discount codes",
+      "Stock inventory tracking",
+      "Sales reports & charts (Recharts)",
+      "Google OAuth (Passport.js) & Nodemailer OTP logins"
     ],
-    architectureOverview: "MERN Stack structure. Client-side state manages shopping cart and wishlist configurations, while the backend Express server handles invoice creation and secure payment verification.",
-    databaseDesign: "Collections include `Users`, `Products`, `Orders`, and `Coupons`. Relational mapping via MongoDB references links transactions back to user profiles.",
-    apiDesign: [
-      "GET /api/products - Paginated product catalog search",
-      "POST /api/orders/create - Initialize transaction request",
-      "POST /api/orders/verify - Validate signature from Razorpay/Stripe webhook"
-    ],
-    authenticationFlow: "JWT login token along with Google OAuth 2.0 authentication via Passport.js, plus Nodemailer OTP verification for security.",
-    challengesFaced: "Handling double-spend scenarios and sync issues if a product goes out of stock during active checkout session.",
-    engineeringDecisions: [
-      "Implemented checkout-phase inventory level validation checks in MongoDB.",
-      "Designed dynamic sales reporting engine with chart visualisations (Recharts/Chart.js)."
-    ],
-    performanceOptimizations: [
-      "Aggregated sales calculations run with indexing strategies.",
-      "Optimized bundle size by lazy loading dashboard statistics charts."
-    ],
-    securityConsiderations: [
-      "Secure webhook verification signatures to prevent payment spoofing.",
-      "Sanitizing customer input fields to mitigate XSS scripts."
-    ],
-    deploymentArchitecture: "Deployed fully on Render (Frontend & Backend), utilizing environment configuration variables to manage Stripe/Razorpay private API keys.",
-    futureImprovements: [
-      "Incorporate ElasticSearch for millisecond catalog auto-suggest.",
-      "Integrate automated shipping logistics trackers (e.g. Shippo)."
-    ],
-    lessonsLearned: "Implementing dual payment gateways improves checkout conversion rates across international clients."
+    caseStudy: [
+      {
+        title: "Razorpay Checkout & Webhook Validation",
+        content: "Razorpay checkout operations require signature verification using Node's crypto library to prevent payment signature spoofing.",
+        type: "api",
+        items: [
+          "POST /api/orders/create - Initialize Razorpay checkout order parameters",
+          "POST /api/orders/verify - Validate crypto SHA256 webhook signatures"
+        ]
+      },
+      {
+        title: "Coupons, Stock, & Order Inventory Checkpoints",
+        content: "To prevent double-spend issues and coupon abuse, checkout-phase stock validation is run before updating databases:",
+        type: "list",
+        items: [
+          "Checks if product quantity exceeds order request items.",
+          "Applies coupon constraints and validates expiration dates.",
+          "Generates PDF invoices using easyinvoice on transaction completion."
+        ]
+      },
+      {
+        title: "Database Design Schema",
+        content: "Collections are linked via Mongoose references connecting orders to client logs:",
+        type: "db-diagram"
+      },
+      {
+        title: "Sales Reporting & Metrics",
+        content: "An admin console generates detailed watch sales charts using Recharts aggregates, lazy loading stats to optimize loading times.",
+        type: "text"
+      }
+    ]
   },
   {
     slug: "doctors-appointment",
@@ -200,40 +202,29 @@ export const projects: Project[] = [
     image:
       "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FdoctorsApp.28712c21.png&w=3840&q=75",
     featured: false,
-    problemStatement: "Healthcare appointment systems are often plagued by complex schedules, leading to double bookings and patient frustration.",
-    businessRequirements: [
-      "Clean visualization of doctor lists filtered by medical specialty.",
-      "Dynamic availability slots matching doctor working hours.",
-      "Patient booking workflows with email validation.",
-      "Doctor dashboard to review and manage booked appointments."
+    highlights: [
+      "Dynamic doctor list specialty search",
+      "Real-time calendar availability slots",
+      "Patient booking profiles",
+      "JWT authorization session logins"
     ],
-    architectureOverview: "Responsive React client-side application. Consumes RESTful APIs to sync schedule states and handle doctor appointments.",
-    databaseDesign: "Collections include `Doctors`, `Patients`, `Appointments`, and `Schedules`.",
-    apiDesign: [
-      "GET /api/doctors - List doctors with specialties",
-      "GET /api/appointments/available - Check available time slots",
-      "POST /api/appointments/book - Book patient appointment slot"
-    ],
-    authenticationFlow: "JWT session tokens for patients and medical staff dashboards.",
-    challengesFaced: "Handling time zone shifts dynamically when scheduling appointments between doctors and global patients.",
-    engineeringDecisions: [
-      "Stored all availability configurations in UTC on database.",
-      "Utilized client-side rendering to parse and match slots to local browser timezone."
-    ],
-    performanceOptimizations: [
-      "Optimized rendering lifecycle of time-slot selector grids to prevent React component re-render loops.",
-      "Cached static list of medical specialties locally."
-    ],
-    securityConsiderations: [
-      "Restricted medical record queries to authenticated patient profiles.",
-      "Input filters blocking injection on scheduling notes."
-    ],
-    deploymentArchitecture: "Hosted on Vercel with server endpoints routed through serverless infrastructure.",
-    futureImprovements: [
-      "Integrated virtual telehealth video rooms.",
-      "SMS alerts for appointment confirmations."
-    ],
-    lessonsLearned: "Time zone parsing is a complex challenge; standardization in UTC is the only reliable solution."
+    caseStudy: [
+      {
+        title: "Problem Statement",
+        content: "Healthcare appointment systems are often plagued by complex schedules, leading to double bookings and patient frustration.",
+        type: "text"
+      },
+      {
+        title: "Scheduling Engine & Availability Mapping",
+        content: "The calendar slots are stored in UTC format on MongoDB, parsed locally by React client engines using UTC offsets to prevent timezone scheduling errors.",
+        type: "list",
+        items: [
+          "Doctor sets available slots.",
+          "Patient selects local timezone match.",
+          "Scheduler validates against double booking conflicts."
+        ]
+      }
+    ]
   },
   {
     slug: "site-management",
@@ -248,40 +239,29 @@ export const projects: Project[] = [
     image:
       "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FsiteManagement.c395ced3.png&w=3840&q=75",
     featured: false,
-    problemStatement: "Al Faheem Electromech faced operational challenges in monitoring project status, dispatching site engineers, and logging material logs from remote construction sites.",
-    businessRequirements: [
-      "Role-based dashboards for site workers, managers, and administrative admins.",
-      "Project dispatch logs with photo and progress descriptions.",
-      "Material inventory request queue.",
-      "Automated notification triggers for project milestone dates."
+    highlights: [
+      "Role-based dashboards (Admin, Supervisor)",
+      "Project progress logs",
+      "Material request queue tracking",
+      "LocalStorage draft recovery"
     ],
-    architectureOverview: "MERN Stack application with Bootstrap-based layouts configured for visual clarity on rugged, small-screen devices used on sites.",
-    databaseDesign: "Flexible schemas for `Projects`, `StaffAssignments`, `MaterialRequests`, and `ProgressLogs`.",
-    apiDesign: [
-      "GET /api/projects/:id/progress - Fetch logs and reports",
-      "POST /api/material-requests - Submit items needed for dispatch",
-      "PATCH /api/projects/:id/assign - Assign supervisor role"
-    ],
-    authenticationFlow: "JWT verification on REST APIs. Middleware checks role status (Admin vs Supervisor) before updating logistics logs.",
-    challengesFaced: "Site workers lost internet connection frequently, leading to data loss when submitting progress reports.",
-    engineeringDecisions: [
-      "Implemented localStorage draft persistence to prevent page refreshes from clearing active reports.",
-      "Configured Bootstrap layout structures for mobile-first accessibility."
-    ],
-    performanceOptimizations: [
-      "Asset payload reduction (compressing site log photos before transit).",
-      "Database indexes configured for quick updates."
-    ],
-    securityConsiderations: [
-      "Role-Based Access Control restricting edit privileges to assigned project managers.",
-      "SSL transmission enforcement."
-    ],
-    deploymentArchitecture: "Hosted on custom VPS server configuring Nginx proxy links, database on MongoDB cloud layer.",
-    futureImprovements: [
-      "Full offline sync capability with IndexedDB.",
-      "GPS tracking integrations for site engineer check-ins."
-    ],
-    lessonsLearned: "Mobile UX optimization is key for enterprise tools designed to be used in field environments."
+    caseStudy: [
+      {
+        title: "Problem Statement",
+        content: "Al Faheem Electromech faced operational challenges in monitoring project status, dispatching site engineers, and logging material logs from remote construction sites.",
+        type: "text"
+      },
+      {
+        title: "Material Request Queue & Operational Dashboards",
+        content: "The dashboard splits administrative functions between logistics management and remote site progress uploads, incorporating offline localStorage caching.",
+        type: "list",
+        items: [
+          "Supervisors log material requests on site.",
+          "Admin approves or rejects dispatches.",
+          "Activity reports synchronize automatically."
+        ]
+      }
+    ]
   },
   {
     slug: "corso-training",
@@ -296,38 +276,24 @@ export const projects: Project[] = [
     image:
       "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcorsotraining.7c89fbfb.png&w=3840&q=75",
     featured: false,
-    problemStatement: "The training institute lacked a modern web presence to showcase courses, resulting in low digital enrollments and high bounce rates on mobile search links.",
-    businessRequirements: [
-      "Clean presentation layout for training syllabus and student reviews.",
-      "Responsive visual structures rendering perfectly on all device widths.",
-      "Dynamic contact forms to generate marketing leads.",
-      "Optimized loading speed to capture search engine optimization (SEO) traffic."
+    highlights: [
+      "Bootstrap & SASS modular files",
+      "Responsive training listing grid",
+      "Dynamic lead generation forms",
+      "Netlify hosting integrations"
     ],
-    architectureOverview: "Static frontend project designed utilizing modern semantic HTML5 structure, styled with Bootstrap grids and custom SASS variables.",
-    databaseDesign: "No database. Form entries trigger integration hooks to dispatch leads.",
-    apiDesign: [
-      "POST /api/leads - Integrates with third-party form handler tools"
-    ],
-    authenticationFlow: "No authentication needed for public listing pages.",
-    challengesFaced: "Ensuring complex SASS nesting compiled into lightweight, non-blocking CSS bundles.",
-    engineeringDecisions: [
-      "Structured SASS modular folders (mixins, variables, layout components).",
-      "Used clean semantic tag elements to support screen readers."
-    ],
-    performanceOptimizations: [
-      "SASS compilation processes optimized to output minified CSS production code.",
-      "Images compiled to WebP with width-responsive placeholders."
-    ],
-    securityConsiderations: [
-      "Form validation checks preventing injection payloads.",
-      "Content Security Policy configured."
-    ],
-    deploymentArchitecture: "Deployed on Netlify globally, utilizing automated build hooks linked to the main GitHub repository.",
-    futureImprovements: [
-      "Interactive course finder search tools.",
-      "Automated chat agent to guide students."
-    ],
-    lessonsLearned: "SASS structure and modular design files drastically simplify long-term UI maintenance."
+    caseStudy: [
+      {
+        title: "Problem Statement",
+        content: "The training institute lacked a modern web presence to showcase courses, resulting in low digital enrollments and high bounce rates on mobile search links.",
+        type: "text"
+      },
+      {
+        title: "Responsive Front-End Structure",
+        content: "Built modularly using custom SASS styles compiled into responsive structures matching Bootstrap grid breakpoints.",
+        type: "text"
+      }
+    ]
   },
   {
     slug: "blog-platform",
@@ -342,40 +308,39 @@ export const projects: Project[] = [
     image:
       "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FblogApp.2465548e.png&w=3840&q=75",
     featured: false,
-    problemStatement: "Traditional CMS platforms introduce heavy rendering overhead and lack custom access controls for content creators.",
-    businessRequirements: [
-      "Responsive blog post listing with search and category filters.",
-      "Secure admin dashboard to write and manage blog articles.",
-      "Instant loading times, search, and category filters.",
-      "Social sharing links and comments section integrations."
+    highlights: [
+      "MERN Stack (React, Node, Express, MongoDB)",
+      "Admin article publishing dashboard",
+      "JWT cookie-based authentication",
+      "Category filters & keyword search",
+      "Safe Markdown parser integration"
     ],
-    architectureOverview: "A full-stack MERN application with a Node/Express backend managing data storage and serving a React SPA frontend.",
-    databaseDesign: "Collections include `Users` (Authors), `Posts` (Blog posts), `Comments`, and `Categories`.",
-    apiDesign: [
-      "GET /api/posts - Fetch articles with category filters",
-      "POST /api/posts/create - Create blog post",
-      "POST /api/posts/:id/comments - Add article comments"
-    ],
-    authenticationFlow: "JWT session authentication stored in HTTP-only cookies.",
-    challengesFaced: "Ensuring Markdown syntax was sanitized and parsed into beautiful layouts without introducing XSS vulnerabilities.",
-    engineeringDecisions: [
-      "Used safe HTML parser packages alongside sanitization libraries.",
-      "Used React Router for navigation and modular state handling."
-    ],
-    performanceOptimizations: [
-      "Client-side image lazy loading and CSS purging.",
-      "Optimized MongoDB index queries for search operations."
-    ],
-    securityConsiderations: [
-      "Strict input sanitization of editor markdown blocks.",
-      "JSON Web Token validation on admin endpoints."
-    ],
-    deploymentArchitecture: "Hosted on Render with MongoDB Atlas cluster databases.",
-    futureImprovements: [
-      "Add RSS Feed output for auto-indexing.",
-      "Implement multi-author access roles."
-    ],
-    lessonsLearned: "Clean MERN architecture combined with JWT token authentication provides a secure, lightweight stack for web publishing."
+    caseStudy: [
+      {
+        title: "CMS Architecture & Content Management",
+        content: "A custom MERN admin CMS lets authors write blog posts in Markdown. The Express API serves paginated search results with keyword filters.",
+        type: "text"
+      },
+      {
+        title: "JWT Cookie Authentication Flows",
+        content: "Security is maintained using JSON Web Token (JWT) credentials stored in HTTP-only browser cookies for admin routes.",
+        type: "list",
+        items: [
+          "Secure login endpoints output cookies.",
+          "Backend checks authentication on post edits.",
+          "Invalid/expired cookies redirect out automatically."
+        ]
+      },
+      {
+        title: "Markdown Render & DOM Sanitization",
+        content: "Incoming articles compile markdown tags into safe HTML code, validating syntax configurations before DB insertion to mitigate script injections.",
+        type: "api",
+        items: [
+          "GET /api/posts - Fetch articles with category filters",
+          "POST /api/posts/create - Author uploads blog post"
+        ]
+      }
+    ]
   }
 ];
 
