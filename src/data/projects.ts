@@ -40,8 +40,8 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "e-learning",
-    title: "E-Learning Platform",
+    slug: "tutorg",
+    title: "TutorG — Full-Stack eLearning Platform",
     category: "Full Stack",
     tagline: "Full Stack Application",
     description:
@@ -63,14 +63,14 @@ export const projects: Project[] = [
       "Cloudinary",
     ],
     liveUrl: "https://tutorg.vercel.app/",
-    githubUrl: "https://github.com/JoyelV/tutorg",
+    githubUrl: "https://github.com/JoyelV/tutorG.git",
     image:
       "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Felearning.d1301a04.png&w=3840&q=75",
     featured: true,
   },
   {
-    slug: "e-commerce",
-    title: "E-Commerce Website",
+    slug: "moment",
+    title: "Moment — E-Commerce Platform (Watch Store)",
     category: "Full Stack",
     tagline: "Full Stack Application",
     description:
@@ -92,7 +92,7 @@ export const projects: Project[] = [
       "Stripe",
     ],
     liveUrl: "https://e-commerce-zzzk.onrender.com/",
-    githubUrl: "https://github.com/JoyelV/e-commerce",
+    githubUrl: "https://github.com/JoyelV/E-commerce.git",
     image:
       "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fecommerce.73c239bb.png&w=3840&q=75",
     featured: true,
@@ -164,8 +164,8 @@ export const projects: Project[] = [
     featured: false,
   },
   {
-    slug: "blog",
-    title: "Blog Website",
+    slug: "blog-platform",
+    title: "Blog Platform",
     category: "Full Stack",
     tagline: "NextJS & MongoDB",
     description:
@@ -180,7 +180,7 @@ export const projects: Project[] = [
     },
     techStack: ["Next.js", "MongoDB", "TailwindCSS", "Vercel"],
     liveUrl: "https://blog-application-frontend-black-eta.vercel.app/",
-    githubUrl: "https://github.com/JoyelV/blog",
+    githubUrl: "https://github.com/JoyelV/Blogger-Full-Stack-Blog-CMS",
     image:
       "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FblogApp.2465548e.png&w=3840&q=75",
     featured: false,

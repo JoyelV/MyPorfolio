@@ -9,7 +9,7 @@ export const site = {
   github: "https://github.com/JoyelV",
   linkedin: "https://www.linkedin.com/in/joyel-varghese-8a47501aa/",
   leetcode: "https://leetcode.com/u/JOYELv/",
-  resumeUrl: "/Joyel_Varghese_Resume_Full Stack Developer.pdf",
+  resumeUrl: "/Joyel_Varghese_Full_Stack_Engineer.pdf",
   profileImage:
     "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fprofile-img.44b9dad5.jpeg&w=3840&q=75",
 
@@ -21,18 +21,32 @@ export const site = {
 
   experience: [
     {
-      role: "Full Stack Developer (Self-taught & Freelance)",
+      role: "Full Stack Developer (Freelance / Contract)",
       company: "Independent",
-      period: "2024 — Present",
+      period: "Nov 2025 — Present",
       description:
-        "Built and delivered multiple production applications including e-commerce platforms, e-learning systems, and management tools using the MERN stack.",
+        "Architected and deployed 3+ production-grade web applications using React.js, Next.js, Node.js, and MongoDB following clean architecture and Repository pattern principles. Integrated RESTful APIs, JWT authentication flows, and third-party services including Stripe payment gateway and Cloudinary media storage. Managed end-to-end deployment on Vercel and Render using Git-based workflows. Delivered client-based solutions with end-to-end ownership from requirement gathering to deployment.",
     },
     {
-      role: "Project Engineer — Estimation",
-      company: "WALCO MIDDLE EAST WLL",
-      period: "2019 — 2024",
+      role: "React Developer",
+      company: "Authority Entrepreneurs Ltd (Remote)",
+      period: "Jul 2025 — Oct 2025",
       description:
-        "Specialized in project estimation and planning for five years, developing strong analytical and problem-solving skills before transitioning to web development.",
+        "Built modular, reusable UI components in React.js with Redux and Hooks, improving code maintainability and page load performance. Integrated REST APIs and collaborated cross-functionally with backend engineers to deliver sprint features on schedule.",
+    },
+    {
+      role: "Full Stack Developer Trainee",
+      company: "Brototype, Kerala",
+      period: "Jan 2024 — Jun 2025",
+      description:
+        "Completed intensive MERN training and built 5+ full-stack applications with deployment. Developed scalable backend systems using Node.js, Express, and MongoDB. Implemented JWT authentication, payment integration, and MVC architecture. Practiced Git workflows, debugging, and agile development.",
+    },
+    {
+      role: "Project Engineer",
+      company: "WALCO Middle East, Qatar",
+      period: "Jan 2019 — Dec 2023",
+      description:
+        "Led a 20+ person team across project execution, material procurement, and mechanical workshop operations. Coordinated cross-functional delivery milestones, tracked KPIs, and compiled final service reports for clients.",
     },
   ],
 
@@ -50,23 +64,46 @@ export const site = {
   ],
 
   skills: {
-    languages: ["C", "JavaScript", "Java", "SQL"],
+    languages: ["JavaScript (ES6+)", "TypeScript"],
     frontend: [
-      "HTML",
-      "CSS",
+      "React.js",
+      "Next.js",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
       "Bootstrap",
-      "TailwindCSS",
-      "React Js",
-      "Next Js",
+      "Redux",
+      "Material UI",
     ],
     backend: [
-      "NodeJS",
-      "ExpressJS",
-      "MongoDB",
-      "MySQL",
+      "Node.js",
+      "Express.js",
+      "REST API Design",
+      "Socket.io",
+      "MVC Architecture",
+      "MongoDB (Mongoose)",
       "PostgreSQL",
+      "JWT",
+      "OAuth 2.0",
+      "Stripe",
+      "Razorpay",
     ],
-    tools: ["VS Code", "Git", "Figma", "Firebase"],
+    tools: [
+      "AWS",
+      "Vercel",
+      "Render",
+      "Git",
+      "GitHub",
+      "Postman",
+      "Docker",
+      "Cloudinary",
+      "Multer",
+      "Clean Architecture",
+      "Repository Pattern",
+      "RBAC",
+      "SOLID Principles",
+      "DSA",
+    ],
   },
 
   testimonials: [
