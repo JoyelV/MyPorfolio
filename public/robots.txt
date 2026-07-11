@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joyelvarghese.vercel.app/sitemap.xml

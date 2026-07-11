@@ -1,9 +1,22 @@
-import { Outlet } from "react-router-dom";
+import { useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import ScrollToTop from "./ScrollToTop";
 
 export default function Layout() {
+  const location = useLocation();
+
+  useEffect(() => {
+    let link = document.querySelector("link[rel='canonical']") as HTMLLinkElement;
+    if (!link) {
+      link = document.createElement("link");
+      link.setAttribute("rel", "canonical");
+      document.head.appendChild(link);
+    }
+    link.setAttribute("href", `https://joyelvarghese.vercel.app${location.pathname}`);
+  }, [location.pathname]);
+
   return (
     <>
       <ScrollToTop />
