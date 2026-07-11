@@ -169,7 +169,7 @@ export const projects: Project[] = [
     authenticationFlow: "JWT login token along with Google OAuth 2.0 authentication via Passport.js, plus Nodemailer OTP verification for security.",
     challengesFaced: "Handling double-spend scenarios and sync issues if a product goes out of stock during active checkout session.",
     engineeringDecisions: [
-      "Implemented pre-checkout inventory reserve validation locks in MongoDB.",
+      "Implemented checkout-phase inventory level validation checks in MongoDB.",
       "Designed dynamic sales reporting engine with chart visualisations (Recharts/Chart.js)."
     ],
     performanceOptimizations: [
@@ -333,49 +333,49 @@ export const projects: Project[] = [
     slug: "blog-platform",
     title: "Blog Platform",
     category: "Full Stack",
-    tagline: "NextJS & MongoDB",
+    tagline: "React & Express",
     description:
-      "A modern blog platform built with Next.js and MongoDB, featuring server-side rendering, markdown support, and a clean reading experience.",
-    techStack: ["Next.js", "MongoDB", "TailwindCSS", "Vercel", "NextAuth.js"],
+      "A modern blog platform built with React and MongoDB, featuring a custom Express API, markdown support, and a clean reading experience.",
+    techStack: ["React", "Node.js", "MongoDB", "Express", "JWT", "TailwindCSS"],
     liveUrl: "https://blog-application-frontend-black-eta.vercel.app/",
     githubUrl: "https://github.com/JoyelV/Blogger-Full-Stack-Blog-CMS",
     image:
       "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FblogApp.2465548e.png&w=3840&q=75",
     featured: false,
-    problemStatement: "Standard CMS platforms are slow, heavily bloated, and fail to provide the high SEO scores and performance required for content-heavy modern blogs.",
+    problemStatement: "Traditional CMS platforms introduce heavy rendering overhead and lack custom access controls for content creators.",
     businessRequirements: [
-      "Fast, SEO-optimized blog posts using Server-Side Rendering (SSR).",
-      "Secure administrative editor dashboard to write blogs in Markdown format.",
+      "Responsive blog post listing with search and category filters.",
+      "Secure admin dashboard to write and manage blog articles.",
       "Instant loading times, search, and category filters.",
-      "Social sharing tags (OpenGraph, Twitter Cards) configured dynamically."
+      "Social sharing links and comments section integrations."
     ],
-    architectureOverview: "Next.js application utilizing React Server Components (RSC) and serverless route functions connecting directly to a MongoDB Atlas cluster.",
+    architectureOverview: "A full-stack MERN application with a Node/Express backend managing data storage and serving a React SPA frontend.",
     databaseDesign: "Collections include `Users` (Authors), `Posts` (Blog posts), `Comments`, and `Categories`.",
     apiDesign: [
-      "GET /api/posts - Retrieve posts with paginated categories",
-      "POST /api/posts/create - Author uploads Markdown article",
-      "POST /api/posts/:id/comments - Post comment verification"
+      "GET /api/posts - Fetch articles with category filters",
+      "POST /api/posts/create - Create blog post",
+      "POST /api/posts/:id/comments - Add article comments"
     ],
-    authenticationFlow: "NextAuth.js authentication system using secure HTTP-only session cookies.",
+    authenticationFlow: "JWT session authentication stored in HTTP-only cookies.",
     challengesFaced: "Ensuring Markdown syntax was sanitized and parsed into beautiful layouts without introducing XSS vulnerabilities.",
     engineeringDecisions: [
       "Used safe HTML parser packages alongside sanitization libraries.",
-      "Implemented Next.js dynamic routing to generate instant static pages."
+      "Used React Router for navigation and modular state handling."
     ],
     performanceOptimizations: [
-      "Image optimizations via `next/image` providing automatic resizing.",
-      "Server-side pre-fetching of static data paths."
+      "Client-side image lazy loading and CSS purging.",
+      "Optimized MongoDB index queries for search operations."
     ],
     securityConsiderations: [
-      "Strict input sanitization of editor markdown logs.",
-      "Secure administrative dashboard authorization checks."
+      "Strict input sanitization of editor markdown blocks.",
+      "JSON Web Token validation on admin endpoints."
     ],
-    deploymentArchitecture: "Hosted on Vercel's global CDN network, leveraging serverless computing nodes for dynamic routing queries.",
+    deploymentArchitecture: "Hosted on Render with MongoDB Atlas cluster databases.",
     futureImprovements: [
       "Add RSS Feed output for auto-indexing.",
       "Implement multi-author access roles."
     ],
-    lessonsLearned: "Next.js combined with NextAuth provides a fast, developer-friendly stack for secure web publishing."
+    lessonsLearned: "Clean MERN architecture combined with JWT token authentication provides a secure, lightweight stack for web publishing."
   }
 ];
 
