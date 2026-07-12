@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import SectionReveal from "./SectionReveal";
 import { ArrowUpRight } from "./Icons";
 import { site } from "../data/site";
+import logoImage from "../assets/logo_image.png";
 
 const footerLinks = [
   {
@@ -31,8 +32,8 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-1">
             <Link to="/" className="inline-flex" aria-label="Home">
-              <div className="liquid-glass h-12 w-12 rounded-full flex items-center justify-center">
-                <span className="font-heading italic text-2xl">J</span>
+              <div className="liquid-glass h-12 w-12 rounded-full flex items-center justify-center overflow-hidden">
+                <img src={logoImage} alt="Logo" className="w-full h-full object-cover" />
               </div>
             </Link>
             <p className="text-sm text-white/50 font-body font-light mt-4 max-w-[28ch] leading-relaxed">

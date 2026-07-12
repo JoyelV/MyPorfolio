@@ -4,11 +4,43 @@ import SectionReveal from "../components/SectionReveal";
 import { MailIcon, MapPinIcon, ArrowUpRight } from "../components/Icons";
 import { site } from "../data/site";
 
+interface Submission {
+  id: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  timestamp: string;
+}
+
+function saveSubmission(data: Omit<Submission, "id" | "timestamp">) {
+  const submissions: Submission[] = JSON.parse(
+    localStorage.getItem("contact_submissions") || "[]"
+  );
+  submissions.unshift({
+    ...data,
+    id: crypto.randomUUID(),
+    timestamp: new Date().toISOString(),
+  });
+  localStorage.setItem("contact_submissions", JSON.stringify(submissions));
+}
+
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    saveSubmission({
+      name: formData.get("name") as string,
+      email: formData.get("email") as string,
+      subject: formData.get("subject") as string,
+      message: formData.get("message") as string,
+    });
+
+    form.reset();
     setSubmitted(true);
   };
 
@@ -159,6 +191,7 @@ export default function Contact() {
                     </label>
                     <input
                       id="name"
+                      name="name"
                       type="text"
                       required
                       className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm font-body text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 transition-colors"
@@ -174,6 +207,7 @@ export default function Contact() {
                     </label>
                     <input
                       id="email"
+                      name="email"
                       type="email"
                       required
                       className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm font-body text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 transition-colors"
@@ -189,13 +223,14 @@ export default function Contact() {
                   >
                     Subject
                   </label>
-                  <input
-                    id="subject"
-                    type="text"
-                    required
-                    className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm font-body text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 transition-colors"
-                    placeholder="What is this about?"
-                  />
+                    <input
+                      id="subject"
+                      name="subject"
+                      type="text"
+                      required
+                      className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm font-body text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 transition-colors"
+                      placeholder="What is this about?"
+                    />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
@@ -207,6 +242,7 @@ export default function Contact() {
                   </label>
                   <textarea
                     id="message"
+                    name="message"
                     rows={5}
                     required
                     className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm font-body text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 transition-colors resize-none"

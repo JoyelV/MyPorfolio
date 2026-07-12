@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "./Icons";
 import { site } from "../data/site";
 
+import logoImage from "../assets/logo_image.png";
+
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
@@ -44,12 +46,12 @@ export default function Navbar() {
       {/* Left — logo */}
       <Link
         to="/"
-        className={`liquid-glass h-12 w-12 rounded-full flex items-center justify-center transition-all duration-500 ${
+        className={`liquid-glass h-12 w-12 rounded-full flex items-center justify-center overflow-hidden transition-all duration-500 ${
           scrolled ? "liquid-glass-strong" : ""
         }`}
         aria-label="Home"
       >
-        <span className="font-heading italic text-2xl">J</span>
+        <img src={logoImage} alt="Logo" className="w-full h-full object-cover" />
       </Link>
 
       {/* Center — nav links (hidden on mobile) */}
