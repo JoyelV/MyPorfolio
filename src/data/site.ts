@@ -1,3 +1,5 @@
+import profileImgLocal from "../assets/profile_img.jpeg";
+
 export const site = {
   name: "Joyel Varghese",
   role: "MERN Stack Developer",
@@ -10,8 +12,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/joyel-varghese-8a47501aa/",
   leetcode: "https://leetcode.com/u/JOYELv/",
   resumeUrl: "/Joyel_Varghese_Full_Stack_Engineer.pdf",
-  profileImage:
-    "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fprofile-img.44b9dad5.jpeg&w=3840&q=75",
+  profileImage: profileImgLocal,
 
   shortBio:
     "I am a Full Stack developer (Node.js & MongoDB) with a focus on creating exceptional digital experiences that are fast, accessible, visually appealing, and responsive. I have over a year of hands-on experience building projects like an e-commerce website and an e-learning platform.",

@@ -1,3 +1,11 @@
+import bonMarineAsiaImg from "../assets/bonMarineAsia.png";
+import elearningImg from "../assets/elearning.png";
+import ecommerceImg from "../assets/ecommerce.png";
+import doctorsAppImg from "../assets/doctorsApp.png";
+import siteManagementImg from "../assets/siteManagement.png";
+import corsotrainingImg from "../assets/corsotraining.png";
+import blogAppImg from "../assets/blogApp.png";
+
 export interface CaseStudySection {
   title: string;
   content: string;
@@ -31,8 +39,7 @@ export const projects: Project[] = [
     techStack: ["React", "Node.js", "MongoDB", "Express", "TailwindCSS"],
     liveUrl: "https://bon-marine-asia.vercel.app/",
     githubUrl: "https://github.com/JoyelV/bon-marine-asia",
-    image:
-      "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FbonMarineAsia.c2977f90.png&w=3840&q=75",
+    image: bonMarineAsiaImg,
     featured: true,
     highlights: [
       "Real-time supply chain tracking",
@@ -85,8 +92,7 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://tutorg.vercel.app/",
     githubUrl: "https://github.com/JoyelV/tutorG.git",
-    image:
-      "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Felearning.d1301a04.png&w=3840&q=75",
+    image: elearningImg,
     featured: true,
     highlights: [
       "3 user roles (Admin, Instructor, Student)",
@@ -147,8 +153,7 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://e-commerce-zzzk.onrender.com/",
     githubUrl: "https://github.com/JoyelV/E-commerce.git",
-    image:
-      "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fecommerce.73c239bb.png&w=3840&q=75",
+    image: ecommerceImg,
     featured: true,
     highlights: [
       "Razorpay & Stripe payment gateways",
@@ -199,8 +204,7 @@ export const projects: Project[] = [
     techStack: ["React", "CSS", "JavaScript", "REST API"],
     liveUrl: "https://doctor-s-appointment-three.vercel.app/",
     githubUrl: "https://github.com/JoyelV/doctors-appointment",
-    image:
-      "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FdoctorsApp.28712c21.png&w=3840&q=75",
+    image: doctorsAppImg,
     featured: false,
     highlights: [
       "Dynamic doctor list specialty search",
@@ -236,8 +240,7 @@ export const projects: Project[] = [
     techStack: ["React", "Node.js", "MongoDB", "Express", "Bootstrap"],
     liveUrl: "https://www.alfaheemelectromech.com/login",
     githubUrl: "https://github.com/JoyelV/site-management",
-    image:
-      "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FsiteManagement.c395ced3.png&w=3840&q=75",
+    image: siteManagementImg,
     featured: false,
     highlights: [
       "Role-based dashboards (Admin, Supervisor)",
@@ -273,8 +276,7 @@ export const projects: Project[] = [
     techStack: ["HTML", "CSS", "Bootstrap", "SASS", "JavaScript"],
     liveUrl: "https://corsotrainingwebsite.netlify.app/",
     githubUrl: "https://github.com/JoyelV/corso-training",
-    image:
-      "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcorsotraining.7c89fbfb.png&w=3840&q=75",
+    image: corsotrainingImg,
     featured: false,
     highlights: [
       "Bootstrap & SASS modular files",
@@ -305,8 +307,7 @@ export const projects: Project[] = [
     techStack: ["React", "Node.js", "MongoDB", "Express", "JWT", "TailwindCSS"],
     liveUrl: "https://blog-application-frontend-black-eta.vercel.app/",
     githubUrl: "https://github.com/JoyelV/Blogger-Full-Stack-Blog-CMS",
-    image:
-      "https://joyelvarghese.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FblogApp.2465548e.png&w=3840&q=75",
+    image: blogAppImg,
     featured: false,
     highlights: [
       "MERN Stack (React, Node, Express, MongoDB)",
